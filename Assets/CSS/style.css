@@ -1,3 +1,67 @@
+html {
+	scroll-padding-top: 76px;
+}
+body {
+	font-family: 'Plus Jakarta Sans', sans-serif;
+	padding-top: 72px;
+	overflow-x: clip;
+}
+.hero-title {
+	font-size: clamp(2.15rem, 7.5vw, 3.75rem);
+	font-weight: 700;
+	color: #6f47ef;
+	line-height: 1.15;
+	overflow-wrap: break-word;
+}
+.section-title {
+	font-size: clamp(2rem, 6vw, 3.75rem);
+	font-weight: 700;
+	color: #6f47ef;
+	line-height: 1.2;
+}
+.section-subtitle {
+	color: #a8b2d1;
+	font-size: clamp(1rem, 2.2vw, 1.2rem);
+	line-height: 1.7;
+}
+
+/* Navbar Indicator */
+.navbar-nav .nav-link {
+	position: relative;
+	color: #a8b2d1;
+	transition: color 0.2s ease;
+}
+.navbar-nav .nav-link::after {
+	content: '';
+	position: absolute;
+	left: 0.5rem;
+	right: 0.5rem;
+	bottom: 2px;
+	height: 2.5px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #6f47ef 0%, #3ec6ff 100%);
+	transform: scaleX(0);
+	transform-origin: center;
+	transition: transform 0.25s ease;
+}
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+	color: #ffffff;
+}
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+	transform: scaleX(1);
+}
+@media (max-width: 991.98px) {
+	.navbar-nav .nav-link {
+		display: inline-block;
+	}
+	.navbar-nav .nav-link::after {
+		left: 0;
+		right: 0;
+	}
+}
+
 /* Project Card Styles */
 .project-card {
 	background: #181828;
@@ -106,9 +170,12 @@
 	min-width: 260px;
 }
 .journey-text {
-	color: #b3c2d3;
-	font-size: 1.2rem;
-	line-height: 1.6;
+	font-family: 'Plus Jakarta Sans', sans-serif;
+	color: #d6dcf0;
+	font-size: 1.15rem;
+	font-weight: 400;
+	line-height: 1.8;
+	letter-spacing: 0.01em;
 	margin-bottom: 40px;
 }
 .journey-tags {
@@ -148,12 +215,20 @@
 	height: 350px;
 	background: linear-gradient(135deg, #2d254a 0%, #1a2a3a 100%);
 	border-radius: 32px;
+	overflow: hidden;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	box-shadow: 0 0 80px 10px #6f47ef44, 0 8px 32px 0 #000a  ;
 	position: relative;
 	z-index: 1;
+}
+.glow-card .profile-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center 25%;
+	display: block;
 }
 .glow-initials {
 	font-size: 80px;
@@ -173,5 +248,21 @@
 	.glow-card {
 		width: 260px;
 		height: 260px;
+	}
+}
+@media (max-width: 576px) {
+	.journey-section {
+		padding: 36px 0 48px 0;
+	}
+	.journey-text {
+		font-size: 1.05rem;
+		margin-bottom: 24px;
+	}
+	.project-card h3 {
+		font-size: 1.5rem !important;
+	}
+	.project-pill {
+		font-size: 0.9rem;
+		padding: 5px 14px;
 	}
 }

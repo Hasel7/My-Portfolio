@@ -11,6 +11,11 @@
         integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <!-- Custom CSS -->
     <link rel='stylesheet' type='text/css' media='screen' href='Assets/CSS/style.css'>
     <!-- Animation on scroll -->
@@ -30,7 +35,7 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-semibold">
                         <li class="nav-item">
-                            <a class="nav-link" aria-current="page" href="#">Home</a>
+                            <a class="nav-link active" aria-current="page" href="#">Home</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#about-section">About</a>
@@ -50,14 +55,15 @@
         </nav>
 
         <div class="container">
-            <div class="text-center mt-5">
-                <h1 style="font-size: 60px; font-weight: bold; color: #6f47ef;">Kosisochukwu Hasel Ibekwe</h1>
+            <div class="text-center mt-4 mt-md-5">
+                <h1 class="hero-title">Kosisochukwu Hasel Ibekwe</h1>
                 <p class="fs-3 text-secondary">Front-End Developer</p>
-                <p class="text-secondary fs-5">I craft beautiful, responsive web applications and user experiences <br>
+                <p class="section-subtitle">I craft beautiful, responsive web applications and user experiences
+                    <br class="d-none d-md-inline">
                     that make a difference. Let's
                     build something amazing together.</p>
             </div>
-            <div class="d-flex justify-content-center gap-3 mt-4">
+            <div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
                 <a href="#projects-section"><button class="btn rounded-5 px-4 py-3 fw-bold"
                         style="background-color: #6f47ef;">View My
                         Work</button></a>
@@ -79,12 +85,12 @@
     <section class="pt-4" id="about-section">
         <div class="container">
             <div class="text-center mt-5">
-                <h1 class="fw-bold" style="font-size: 60px; color: #6f47ef;">About Me</h1>
-                <p class="text-secondary fs-5">I am a passionate front-end developer with a knack for creating stunning
+                <h1 class="section-title">About Me</h1>
+                <p class="section-subtitle">I am a passionate front-end developer with a knack for creating stunning
                     and user-friendly web
-                    applications. <br> My journey in web development began with a curiosity for how things work, and it
+                    applications. <br class="d-none d-md-inline"> My journey in web development began with a curiosity for how things work, and it
                     has
-                    evolved into <br> a full-fledged career where I get to bring ideas to life on the web.</p>
+                    evolved into <br class="d-none d-md-inline"> a full-fledged career where I get to bring ideas to life on the web.</p>
             </div>
         </div>
     </section>
@@ -96,7 +102,7 @@
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-lg-7">
-                    <p class="journey-text mb-4">
+                    <p class="journey-text mb-0">
                         My journey in web development started with a simple curiosity about how websites work. Today, I
                         specialize in creating Front-End Web applications using modern technologies like React
                         and cloud platforms.
@@ -105,15 +111,11 @@
                         projects, or sharing knowledge with the developer community. I believe in continuous learning
                         and staying up-to-date with the latest industry trends.
                     </p>
-                    <div class="d-flex flex-wrap gap-3">
-                        <span class="journey-tag react">React</span>
-                        <span class="journey-tag typescript">TypeScript</span>
-                    </div>
                 </div>
                 <div class="col-lg-5 d-flex justify-content-center">
                     <div class="glow-card d-flex align-items-center justify-content-center">
-                        <span class="glow-initials"><img src="https://i.ibb.co/3bfjYFG/img-retouch.jpg"
-                                class="img-fluid rounded-circle" alt="Profile Picture"></span>
+                        <img src="https://i.ibb.co/cXVVfmbz/IMG-20260719-WA0163.jpg" class="profile-img"
+                            alt="Profile Picture">
                     </div>
                 </div>
             </div>
@@ -130,8 +132,8 @@
     <section id="skills-section" class="py-5">
         <div class="container">
             <div class="text-center">
-                <h1 class="fw-bold" style="font-size: 60px; color: #6f47ef;">Skills & Technologies</h1>
-                <p class="text-secondary fs-5">A comprehensive toolkit of modern technologies and <br> tools I use to
+                <h1 class="section-title">Skills & Technologies</h1>
+                <p class="section-subtitle">A comprehensive toolkit of modern technologies and <br class="d-none d-md-inline"> tools I use to
                     bring
                     ideas to life.</p>
             </div>
@@ -147,13 +149,13 @@
     <section id="projects-section" class="py-5">
         <div class="container">
             <div class="text-center">
-                <h1 class="fw-bold" style="font-size: 60px; color: #6f47ef;">Featured Projects</h1>
-                <p class="text-secondary fs-5">Here are some of my recent projects that showcase my skills and <br>
+                <h1 class="section-title">Featured Projects</h1>
+                <p class="section-subtitle">Here are some of my recent projects that showcase my skills and <br class="d-none d-md-inline">
                     passion for development.</p>
             </div>
         </div>
 
-        <div class="mt-5">
+        <div class="container mt-5">
             <div id="projects-container" class="justify-content-center d-flex flex-wrap gap-4">
                 <!-- Projects forEach -->
             </div>
@@ -165,14 +167,14 @@
     <section id="contact-section" class="py-5">
         <div class="container">
             <div class="text-center">
-                <h1 class="fw-bold" style="font-size: 60px; color: #6f47ef;">Get in Touch</h1>
-                <p class="text-secondary fs-5">If you'd like to discuss a project or just want <br> to say hi, feel free
+                <h1 class="section-title">Get in Touch</h1>
+                <p class="section-subtitle">If you'd like to discuss a project or just want <br class="d-none d-md-inline"> to say hi, feel free
                     to reach out!</p>
             </div>
         </div>
 
 
-        <div class="mt-5">
+        <div class="container mt-5">
             <form class="contact-form p-4 p-md-5 rounded-4 shadow-lg mx-auto"
                 style="max-width: 800px; background-color: #0a0d13;" action="">
                 <div class="row g-3">

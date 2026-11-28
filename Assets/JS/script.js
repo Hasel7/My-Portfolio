@@ -59,7 +59,7 @@ let skills = [
 
 skills.forEach(function (skill) {
     skillsContainer.innerHTML +=
-        `<p class="text-secondary fs-5 rounded-5 d-inline-block p-3 text-light fw-semibold  border-3 card bg-dark">${skill.name}</p>`;
+        `<p class="text-secondary fs-5 rounded-5 d-inline-block px-4 py-2 mb-0 text-light fw-semibold border-3 card bg-dark">${skill.name}</p>`;
 });
 
 
@@ -139,6 +139,14 @@ let projects = [
         projectUrl: "https://quote-gen-app.netlify.app/",
         technologies: ["HTML", "CSS", "JavaScript", "Bootstrap", "Vercel", "GitHub", "API"]
     },
+{
+        title: "AI Smart Tour",
+        description: "Personalised, multilingual travel guidance powered by AI",
+        imageUrl: "https://res.cloudinary.com/ziecsrns/image/upload/v1795827978/Screenshot_2026-11-28_020447.png",
+        projectUrl: "https://quote-gen-app.netlify.app/",
+        technologies: ["React", "Tailwind", "Node.js", "GitHub", "API"]
+    },
+    
 
 
     
@@ -157,16 +165,63 @@ projects.forEach(function (project) {
                     <h3 class="fw-bold mb-2" style="color: #7c4dff; font-size: 2rem;">${project.title}</h3>
                     <p class="text-secondary mb-3" style="font-size: 1.1rem;">${project.description}</p>
                     <div class="d-flex flex-wrap gap-2 mb-4">
-                        <span class="project-pill">${project.technologies[0]}</span>
-                        <span class="project-pill">${project.technologies[1]}</span>
-                        <span class="project-pill">${project.technologies[2]}</span>
-                        <span class="project-pill">${project.technologies[3]}</span>
-                        <span class="project-pill">${project.technologies[4]}</span>
-                        <span class="project-pill">${project.technologies[5]}</span>
+                        ${project.technologies.map(tech => `<span class="project-pill">${tech}</span>`).join("")}
                     </div>
                     <div class="d-flex gap-3">
                         <a href="${project.projectUrl}" class="btn btn-demo flex-grow-1 d-flex align-items-center justify-content-center gap-2" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right"></i>Live Demo</a>
                     </div>
                 </div>
             </div>`
-}) 
+});
+
+// Active navbar indicator on click and scroll
+const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+const navSections = Array.from(navLinks)
+    .map(link => {
+        const href = link.getAttribute("href");
+        return href && href.startsWith("#") && href.length > 1 ? document.querySelector(href) : null;
+    });
+
+function setActiveNavLink(targetHref) {
+    navLinks.forEach(link => {
+        const isActive = link.getAttribute("href") === targetHref;
+        link.classList.toggle("active", isActive);
+        if (isActive) {
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+}
+
+function updateActiveNavOnScroll() {
+    const scrollPos = window.scrollY + 120;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+
+    if (atBottom) {
+        const lastHref = navLinks[navLinks.length - 1]?.getAttribute("href");
+        if (lastHref) setActiveNavLink(lastHref);
+        return;
+    }
+
+    let currentHref = "#";
+    navSections.forEach((section, index) => {
+        if (section && scrollPos >= section.offsetTop) {
+            currentHref = navLinks[index].getAttribute("href");
+        }
+    });
+    setActiveNavLink(currentHref);
+}
+
+navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+        setActiveNavLink(link.getAttribute("href"));
+        const navbarCollapse = document.getElementById("navbarSupportedContent");
+        if (navbarCollapse && navbarCollapse.classList.contains("show") && window.bootstrap?.Collapse) {
+            window.bootstrap.Collapse.getOrCreateInstance(navbarCollapse).hide();
+        }
+    });
+});
+
+window.addEventListener("scroll", updateActiveNavOnScroll, { passive: true });
+updateActiveNavOnScroll(); 
