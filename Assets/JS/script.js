@@ -228,7 +228,7 @@ let projects = [
     description: "Personalised, multilingual travel guidance powered by AI",
     imageUrl:
       "https://res.cloudinary.com/ziecsrns/image/upload/v1795827978/Screenshot_2026-11-28_020447.png",
-    projectUrl: "https://quote-gen-app.netlify.app/",
+    projectUrl: "https://ai-smart-tour.vercel.app/",
     technologies: ["React", "Tailwind", "Node.js", "GitHub", "API"],
   },
 ];
@@ -386,3 +386,57 @@ navLinks.forEach((link) => {
 
 window.addEventListener("scroll", updateActiveNavOnScroll, { passive: true });
 updateActiveNavOnScroll();
+
+// Web3Forms contact form submission
+const contactForm = document.getElementById("contactForm");
+const contactSubmitBtn = document.getElementById("contactSubmitBtn");
+const formStatus = document.getElementById("form-status");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const originalBtnHtml = contactSubmitBtn ? contactSubmitBtn.innerHTML : "";
+    if (contactSubmitBtn) {
+      contactSubmitBtn.disabled = true;
+      contactSubmitBtn.innerHTML =
+        '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Sending...';
+    }
+    if (formStatus) {
+      formStatus.textContent = "";
+      formStatus.className = "text-center fw-semibold mt-2";
+    }
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(contactForm),
+      });
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        contactForm.reset();
+        if (formStatus) {
+          formStatus.textContent = "Message sent successfully! I'll get back to you soon.";
+          formStatus.classList.add("text-success");
+        }
+      } else if (formStatus) {
+        formStatus.textContent =
+          result.message || "Could not send message. Please try again.";
+        formStatus.classList.add("text-danger");
+      }
+    } catch (error) {
+      if (formStatus) {
+        formStatus.textContent =
+          "Network error. Please check your connection and try again.";
+        formStatus.classList.add("text-danger");
+      }
+    } finally {
+      if (contactSubmitBtn) {
+        contactSubmitBtn.disabled = false;
+        contactSubmitBtn.innerHTML = originalBtnHtml;
+      }
+    }
+  });
+}
